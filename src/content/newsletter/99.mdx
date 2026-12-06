@@ -1,0 +1,51 @@
+---
+number: 99
+date: 2026-12-06
+title: Get Grok Ultra for free and fix your PR checks
+layout: /src/layouts/IssueLayout.astro
+---
+
+import Title from "../../components/issue/Title.astro";
+import NewsletterSponsorSlot from "../../components/issue/NewsletterSponsorSlot.astro";
+
+<Title title={frontmatter.title} date={frontmatter.date} dateLabel="Sunday, December the 6th, 2026" />
+
+<NewsletterSponsorSlot
+  title="Run cloud agents with Xcode on real Apple Silicon"
+  url="https://xcloud.me/?utm_source=polpiella.dev&utm_medium=sponsorship&utm_campaign=xcloud-sponsoring-polpiella-dev&utm_content=sponsored-slot"
+  description="Xcloud gives your cloud agents their own macOS environment, complete with your Xcode version, SDKs, and dependencies. They can edit, build, and test iOS or macOS apps while Xcloud handles the infrastructure."
+  linkText="Learn more."
+  image="/xcloud-2026-11.png"
+/>
+
+Hey everyone, I hope you're having a good Sunday!
+
+If you're building with Grok, you can apply to get its **$200/month Ultra plan for free**. We'll start with what's included, then look at why some **fork PR checks** stopped running in GitHub Actions and what to check in Bitrise after its November security incident.
+
+I've also picked two reads for the next time you're debugging an iOS app, whether you're tracking down the **right dSYM** for a crash or figuring out how to give a coding agent something more useful than a raw **Instruments trace**. To finish, [Ryan McLeod](https://x.com/warpling) takes us behind the scenes of a [*Blackbox*](https://x.com/BlackboxPuzzles) release.
+
+### [🛠️ Get Grok's $200/month Ultra plan for free](https://grok.com/builders?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_99)
+
+If you're building an app or maintaining an open-source project with Grok, you can apply to **Grok for Builders**. Accepted applicants get **Grok Ultra for free**, including Grok Bot, the Grok Build coding agent, and API access. They also get to try new models and features early and give feedback directly to the Grok team.
+
+### [🔒 Check your public repo's GitHub Actions triggers](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_99)
+
+If CI stopped running on fork PRs in your public repo this week, check **Policy insights**. Since **December the 2nd**, GitHub Actions blocks `pull_request_target` by default in affected public repos unless an event policy explicitly allows it. GitHub's changelog explains how to spot blocked workflows and when to switch to `pull_request`.
+
+### [🔑 Check your Bitrise credentials after the November incident](https://bitrise.io/artex-incident-report?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_99)
+
+If your team builds with [Bitrise](https://x.com/bitrise), check the customer guidance in its November incident report. Bitrise says it contacted the **15 customers whose workspace files were accessed**, and recommends **rotating the secrets, tokens, and signing certificates you store in Bitrise** as a precaution even if your team wasn’t contacted. The report also explains how to reconnect GitHub.
+
+### [🔍 Find the right dSYM for an iOS crash](https://www.theswift.dev/posts/match-an-ios-crash-frame-to-the-right-dsym/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_99)
+
+Debug symbols help you find the code behind an iOS crash, but using symbols from a different build can send you looking in the wrong part of your app. [Trevor Whittingham](https://www.linkedin.com/in/trevor-whittingham/) shows how to find the **dSYM for the exact build that crashed**, even when several archives contain files with the same name.
+
+### [⏱️ Let agents fix your app's performance](https://www.avanderlee.com/ai-development/xctrace-parse-xcode-instruments-traces-with-ai-agents/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_99)
+
+[Antoine van der Lee](https://x.com/twannl) gave an agent the same Instruments trace three times and got a different list of findings each time. He shows what happened when he **parsed the trace once in code** and handed the results to the agent, and where Xcode 27.2's built-in `xctrace` commands can help.
+
+If you've got an Instruments recording handy, try Antoine's [RocketTrace](https://rockettrace.app/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_99). It ranks the findings and gives you a prompt you can hand to your coding agent.
+
+### [🧩 How Blackbox ships updates](https://helm-app.com/changelog/shipped-with-helm-blackbox/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_99)
+
+What do beta testers, a custom dashboard, and *a freezer* have to do with a [*Blackbox*](https://x.com/BlackboxPuzzles) release? In our latest *Shipped with Helm* interview, [Ryan McLeod](https://x.com/warpling) shares what he checks before an update and how he decides a puzzle needs another pass.

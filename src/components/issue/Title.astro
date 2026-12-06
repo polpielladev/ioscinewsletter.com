@@ -1,7 +1,7 @@
 ---
-const { title, date } = Astro.props;
+const { title, date, dateLabel } = Astro.props;
 
-const formattedDate = new Date(date).toLocaleDateString("en-US", {
+const formattedDate = dateLabel ?? new Date(date).toLocaleDateString("en-US", {
   dateStyle: "full",
 });
 ---
