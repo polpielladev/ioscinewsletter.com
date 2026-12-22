@@ -1,0 +1,57 @@
+---
+number: 100
+date: 2026-12-22
+title: Waking up to 50 pull requests
+layout: /src/layouts/IssueLayout.astro
+---
+
+import Title from "../../components/issue/Title.astro";
+import NewsletterSponsorSlot from "../../components/issue/NewsletterSponsorSlot.astro";
+
+<Title title={frontmatter.title} date={frontmatter.date} dateLabel="Tuesday, December the 22nd, 2026" />
+
+<NewsletterSponsorSlot
+  title="Mac mini M6 and M5 Pro coming to Codemagic"
+  url="https://codemagic.io?utm_source=newsletter&utm_medium=banner&utm_campaign=m6_m5_pro"
+  description="Spend less time waiting for builds to complete and more time shipping. Mac mini M6 builds up to twice as fast as M2, and M5 Pro handles heavier workloads. Unlimited builds at a fixed annual price, 10% off at launch."
+  linkText="Learn more"
+  image="/codemagic-m6-m5-pro.png"
+/>
+
+Hey everyone! Welcome to **issue 100** of the iOS CI Newsletter! 🎉
+
+I can't quite believe I've written 100 of these already! 🤯
+
+Whether you've been here since day one or you've only just subscribed, thank you so much for reading and for sending me so many great articles and tools to share over the years!
+
+Now, how would you feel about waking up to **50 new pull requests** and finding out your coding agent had already merged most of them? 👀
+
+Let's dive into this week's issue!
+
+### [🤖 Modularising 800,000 lines of iOS code](https://www.scottberrevoets.com/2026/12/21/using-autonomous-agents-for-code-migrations/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_100)
+
+When [Scott Berrevoets](https://x.com/ScottBerrevoets) started modularising Speak's iOS app, he reviewed every PR his coding agent opened. A few weeks later, it was **merging dozens while he slept**. How did he decide which PRs still needed his approval?
+
+### [📲 Take a screenshot on your iPhone and paste it on your Mac](https://shotrelay.unorderly.io/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_100)
+
+I've been using [Leo Mehlig](https://x.com/leoMehlig)'s **[ShotRelay](https://shotrelay.unorderly.io/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_100)** for the past few days and it's solved a real pain point for me. When I spot a layout bug on my iPhone, I take a screenshot. Instead of having to AirDrop it to my Mac every single time, I just hit **⌘V** to paste it straight into a prompt for my coding agent. It's such a productivity hack!
+
+It's free, and you can pick which screenshots to send. On **iOS 27 or later**, you can also set up a shortcut to send every screenshot you save to Photos, including any private ones.
+
+### [⏱️ Faster test runs with Tuist](https://tuist.dev/blog/2026/12/17/test-selection?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_100)
+
+If you change a single file in a large module, do you really need to run every test in it? [Pedro Piñera](https://x.com/pepicrft) explains how **[Tuist](https://tuist.dev/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_100)** uses coverage data from full test runs on `main` to work out which tests exercised the files you've changed. It runs those tests on your PR, along with any new ones.
+
+With module checks alone, a typical unit test run for the Tuist CLI took **three to five minutes**. Adding coverage-based test selection cut that to **under 40 seconds**.
+
+### [📸 App Store screenshots in 18 languages](https://www.avanderlee.com/workflow/generate-app-store-screenshots-rocketsim-html-template/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_100)
+
+[Antoine van der Lee](https://x.com/twannl) generates the App Store screenshots for his Video Compressor app using **a single HTML template**. He captures each screen with [RocketSim](https://x.com/rocketsim_app), uses Playwright to render it with a localised headline and uploads the result to App Store Connect with the **[Helm CLI](https://x.com/helm_app)**.
+
+My favourite detail is what happens when a translated headline is too long. The script reduces the font size until the text fits on two lines. If it reaches the minimum size and the text still doesn't fit, **the script fails but saves the PNG** so Antoine can see exactly what went wrong.
+
+### [🛠️ The official Swift SDK for MCP reaches 1.0](https://www.swift.org/blog/swift-sdk-for-mcp-reaches-1.0/?utm_source=ioscinewsletter&utm_medium=web&utm_campaign=issue_100)
+
+The official Swift SDK for the **Model Context Protocol** now has a stable API. The maintainers walk you through building a small MCP server in Swift and calling its tools from a Swift client.
+
+Already using Apple's **Foundation Models** framework in your app? You can pass an existing `FoundationModels.Tool` straight to `server.addTool`. The SDK uses your `@Generable` arguments to build the tool's input schema for you.
