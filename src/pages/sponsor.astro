@@ -1,128 +1,241 @@
 ---
-import NewsletterSponsorSlot from "../components/issue/NewsletterSponsorSlot.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Highlight from "../components/sponsor/Highlight.astro";
-import StatsSection from "../components/sponsor/StatsSection.astro";
-import ListItem from "../components/sponsor/ListItem.astro";
+import PreviousSponsors from "../components/PreviousSponsors.astro";
+import WorkflowIcon from "../components/WorkflowIcon.astro";
+import NewsletterSponsorSlot from "../components/issue/NewsletterSponsorSlot.astro";
+import { name } from "../newsletter";
+
+const email = "hi@polpiella.dev";
+const rate = 750;
+const discount = 10;
+const saving = (rate * 2 * discount) / 100;
+const bundle = rate * 2 - saving;
+const pounds = (amount: number) => `£${amount.toLocaleString("en-GB")}`;
+const booking = (slots: string) =>
+  `mailto:${email}?subject=${encodeURIComponent(`I'd like to book ${slots} in ${name}`)}`;
+
+const benefits = [
+  "You’re the only sponsor in the issue, with your image, copy, and link right at the top.",
+  "Your placement also reaches 1,000+ subscribers to the LinkedIn newsletter.",
+  "I’ll mention your product when I share the issue on X and LinkedIn.",
+  "Your placement stays in the web archive and your logo stays on this page.",
+];
 ---
 
 <BaseLayout
   title="Sponsor"
-  description="Help me continue to create content and open source projects by sponsoring me."
-  heroTitle="Want your product to reach thousands of developers?"
-  heroDescription="You can sponsor my newsletter and help me with my mission to continue creating content online as well as showcasing your product to iOS developers."
-  ctaType="sponsor"
+  description={`Sponsor ${name} to reach 2,200+ mobile developers. Book one issue for ${pounds(rate)} or two for ${pounds(bundle)}.`}
 >
-  <section class="flex flex-col gap-9">
-    <div
-      class="dark:text-gray-100 text-gray-900 bg-violet-500/20 p-6 rounded-lg border-violet-800 border-2 flex gap-8 items-center"
-    >
-      <div class="max-w-lg space-y-1">
-        <p class="text-xs font-bold text-violet-500">EXCLUSIVE BUNDLE OFFER</p>
-        <p class="text-lg font-bold">Get 10% off by sponsoring a full month</p>
-        <p class="text-sm">
-          Book a whole month of sponsorship (2 issues and a webinar) and get 10%
-          off the full price
-        </p>
+  <header>
+    <h1>Sponsor <em>{name}</em></h1>
+    <p>
+      Reach <strong>2,200+ mobile developers</strong> who read about the tools,
+      AI agents, and automations I use to build, ship, and market apps.
+    </p>
+  </header>
+
+  <section class="offers" aria-label="Sponsorship options">
+    <article>
+      <div class="art"><WorkflowIcon icon="megaphone" /></div>
+      <h2>Single issue</h2>
+      <p class="price">{pounds(rate)}</p>
+      <p>One exclusive slot in a weekly issue.</p>
+      <a class="book" href={booking("one slot")}>Book one slot</a>
+    </article>
+    <article class="bundle">
+      <div class="art">
+        <WorkflowIcon icon="rocket" />
+        <span>Save {discount}%</span>
       </div>
-      <p class="text-2xl font-semibold">
-        £2,475
-        <span class="line-through text-gray-500 ml-2 font-normal">£2,750</span>
-      </p>
-    </div>
-    <StatsSection title="Sponsor an email issue">
-      <p class="max-w-prose dark:text-white">
-        You will be the exclusive sponsor of an email issue that reaches over
-        2,000 iOS developers interested in iOS CI/CD and automation. Some of
-        these developers work at companies like Apple, Meta and Amazon among
-        others.
-      </p>
-      <p class="text-lg font-semibold dark:text-white text-black">Price</p>
-      <ul class="list-disc list-inside space-y-4">
-        <ListItem>
-          Sponsored slot in 1 email issue: <Highlight text="750￡" />.
-        </ListItem>
-      </ul>
-      <p class="text-lg font-semibold dark:text-white text-black">
-        What's in it for you?
-      </p>
-      <ul class="list-disc list-inside space-y-4">
-        <ListItem>
-          Your brand reaching over <Highlight text="2.2k+" /> developers' email inboxes.
-        </ListItem>
-        <ListItem>
-          Your brand reaching over <Highlight text="1k+" /> subscribers of the iOS
-          CI Newsletter on LinkedIn.
-        </ListItem>
-        <ListItem>
-          A <strong>sponsored slot</strong> in the web version of the newsletter
-          <Highlight text="forever" />.
-        </ListItem>
-        <ListItem>
-          A <strong>shoutout in the tweet</strong> that goes out with the issue.
-        </ListItem>
-        <ListItem>
-          A <strong>shoutout in the LinkedIn post</strong> that goes out with the
-          issue.
-        </ListItem>
-        <ListItem>
-          A <Highlight text="permanent" /> place in the <strong
-            >previous sponsor</strong
-          > section of this page.
-        </ListItem>
-      </ul>
-    </StatsSection>
+      <h2>Month Bundle</h2>
+      <p class="price">{pounds(bundle)} <s>{pounds(rate * 2)}</s></p>
+      <p>{pounds(bundle / 2)} per issue. Save {pounds(saving)} in total.</p>
+      <a class="book" href={booking("two slots")}>Book two slots</a>
+    </article>
+  </section>
 
-    <StatsSection title="Sponsor a webinar">
-      <p class="max-w-prose dark:text-white">
-        As part of building a community around iOS CI/CD and Automation, I run a
-        monthly webinar series, which is exclusive and free to attend for
-        subscribers of the newsletter. If you would like to support me and get
-        your brand in front of the audience, you can sponsor a webinar.
-      </p>
-      <p class="text-lg font-semibold dark:text-white text-black">Price</p>
-      <ul class="list-disc list-inside space-y-4">
-        <ListItem>
-          Webinar Sponsorship: <Highlight text="1250￡" />.
-        </ListItem>
-      </ul>
-      <p class="text-lg font-semibold dark:text-white text-black">
-        What's in it for you?
-      </p>
-      <ul class="list-disc list-inside space-y-4">
-        <ListItem>
-          A full list of <Highlight text="attendee data (name and email)" />,
-          with permission through Sign Up form T&Cs.
-        </ListItem>
-        <ListItem>
-          Exclusive <Highlight text="sponsor slot" /> in the webinar.
-        </ListItem>
-        <ListItem>
-          Tailoring of the webinar content to use the product or service you're <Highlight
-            text="advertising"
-          />.
-        </ListItem>
-        <ListItem>
-          Sponsor <Highlight text="overlay" /> in the webinar.
-        </ListItem>
-        <ListItem>
-          Sponsor name included in the webinar <Highlight text="title" />.
-        </ListItem>
-      </ul>
-    </StatsSection>
+  <p class="contact">
+    Want to check dates first? Email
+    <a href={`mailto:${email}`}>{email}</a>
+    <button type="button" id="copy-email" aria-label="Copy email address" hidden>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M15 4v-1H5a2 2 0 0 0-2 2v10h1" />
+      </svg>
+    </button>
+    <span role="status"></span>
+  </p>
 
-    <StatsSection title="What do sponsored slots look like?">
-      <NewsletterSponsorSlot
-        title="Showcase your best work with stunning QR Codes"
-        url="https://getqreate.app"
-        description="QReate is a privacy-first app that allows you to create stunning QR Codes that will work forever!"
-        image="/qreate.webp"
-      />
-      <a
-        href="/issues/45"
-        class="text-lg underline font-normal text-violet-600 dark:text-violet-300"
-        >You can see it in context in any of the site's articles.</a
-      >
-    </StatsSection>
+  <PreviousSponsors />
+
+  <section class="details">
+    <h2>What’s included in each slot?</h2>
+    <ul>
+      {benefits.map((text) => (
+        <li>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m4 12 5 5L20 6" />
+          </svg>
+          {text}
+        </li>
+      ))}
+    </ul>
+    <h2>Example placement</h2>
+    <NewsletterSponsorSlot
+      title="Run cloud agents with Xcode on real Apple Silicon"
+      url="https://xcloud.me/"
+      description="Xcloud gives your cloud agents their own macOS environment, complete with your Xcode version, SDKs, and dependencies. They can edit, build, and test iOS or macOS apps while Xcloud handles the infrastructure."
+      linkText="Learn more."
+      image="/xcloud-2026-11.png"
+    />
+    <a class="example" href="/issues/98">See the placement in issue #98</a>
   </section>
 </BaseLayout>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>("#copy-email")!;
+  const status = document.querySelector<HTMLElement>(".contact [role=status]")!;
+  const address = document.querySelector<HTMLAnchorElement>(".contact a")!;
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(address.textContent!.trim());
+        status.textContent = "Email copied";
+      } catch {
+        window.getSelection()?.selectAllChildren(address);
+        status.textContent = "Email selected for copying";
+      }
+      setTimeout(() => { status.textContent = ""; }, 2500);
+    });
+  }
+</script>
+
+<style>
+  header { text-align: center; }
+
+  h1 {
+    font-size: clamp(2.45rem, 5vw, 3.5rem);
+    letter-spacing: -0.04em;
+    font-weight: 750;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  em { color: var(--accent); font-style: normal; }
+
+  header p {
+    max-width: 40rem;
+    margin: 1.25rem auto 0;
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--body);
+    text-wrap: balance;
+  }
+
+  strong { font-weight: 600; color: var(--paper); }
+
+  .offers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    background: var(--card);
+    border-radius: 1.1rem;
+  }
+
+  .bundle {
+    background: var(--tint);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  .art {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    margin: -0.25rem 0 1.1rem -0.3rem;
+    --icon-size: clamp(3.75rem, 6vw, 4.75rem);
+  }
+
+  .art span {
+    background: var(--mint);
+    color: var(--ink);
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  article p:not(.price) { color: var(--body); font-size: 1.1rem; margin-bottom: 1.65rem; }
+
+  .price {
+    margin-block: 0.75rem 0.45rem;
+    font-weight: 750;
+    font-size: clamp(2.35rem, 5vw, 3rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    color: var(--paper);
+  }
+
+  s { font-size: 1.25rem; font-weight: 450; letter-spacing: 0; color: var(--muted); margin-left: 0.15em; }
+
+  .book {
+    padding: 0.9rem 1rem;
+    margin-top: auto;
+    border-radius: 0.65rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    background: var(--secondary);
+    color: var(--paper);
+  }
+
+  .book:hover { background: var(--secondary-hover); }
+  .bundle .book { background: var(--accent); color: var(--ink); }
+  .bundle .book:hover { background: var(--accent-hover); }
+
+  .contact {
+    position: relative;
+    color: var(--muted);
+    font-size: 1.05rem;
+    text-align: center;
+    margin: 1.3rem 0 3.25rem;
+    text-wrap: balance;
+  }
+
+  .contact a, .example { color: var(--accent); font-weight: 550; }
+  .contact a:hover, .example:hover { text-decoration: underline; }
+  button { vertical-align: middle; padding: 0.45rem; }
+  button:hover { color: var(--accent); }
+  [role="status"] { position: absolute; inset: 100% 0 auto; color: var(--mint); }
+
+  .details {
+    border-top: 1px solid var(--line);
+    padding-top: 3rem;
+    margin: 3.5rem auto 0;
+    max-width: var(--article-width);
+  }
+
+  .details h2 { margin-bottom: 1.5rem; }
+  ul { display: grid; gap: 1rem; margin-bottom: 3rem; }
+  li { display: flex; gap: 0.9rem; color: var(--body); font-size: 1.125rem; }
+  li svg { flex-shrink: 0; margin-top: 0.2rem; color: var(--mint); }
+  .example { display: inline-block; margin-top: 1.1rem; font-size: 1.05rem; }
+
+  @media (max-width: 45rem) {
+    .offers { grid-template-columns: 1fr; max-width: 30rem; margin-inline: auto; }
+  }
+</style>

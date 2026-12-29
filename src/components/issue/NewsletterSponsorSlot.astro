@@ -1,47 +1,97 @@
 ---
+interface Props {
+  image?: string;
+  imageDark?: string;
+  title: string;
+  url: string;
+  description: string;
+  linkText?: string;
+}
+
 const { image, imageDark, title, url, description, linkText } = Astro.props;
 ---
 
-<div
-  class="mb-11 not-prose relative flex items-center gap-2 rounded-lg border-2 border-violet-400 p-3 shadow-lg bg-violet-600/10"
->
-  <p
-    class="absolute right-2 mx-auto rounded-md bg-violet-300 px-2 py-0.5 font-title text-xs shadow [top:-10px] text-black"
-  >
-    Sponsored
-  </p>
-
-  {imageDark ? (
-    <>
-      <img
-        class="relative hidden aspect-square w-28 object-contain px-2 sm:block dark:hidden"
-        src={image}
-        alt="Sponsor logo"
-      />
-      <img
-        class="relative hidden aspect-square w-28 object-contain px-2 sm:hidden dark:sm:block"
-        src={imageDark}
-        alt="Sponsor logo"
-      />
-    </>
-  ) : (
-    <img
-      class="relative hidden aspect-square w-28 object-contain px-2 sm:block"
-      src={image}
-      alt="Sponsor logo"
-    />
-  )}
-
-  <div class="max-w-md">
-    <a
-      href={url}
-      class={`font-semibold text-lg no-underline hover:underline text-gray-900 dark:text-gray-200`}
-    >
-      {title}
-    </a>
-    <p class={`m-0 text-sm leading-relaxed text-gray-600 dark:text-gray-300`}>
-      {description}
-      {linkText && <a href={url} class="underline">{linkText}</a>}
-    </p>
-  </div>
+<div class="placement not-prose">
+  <a href={url} rel="sponsored" class:list={{ illustrated: !!image }}>
+    <span class="label">Sponsored</span>
+    {image && (
+      <picture class="art">
+        {imageDark && <source media="(prefers-color-scheme: dark)" srcset={imageDark} />}
+        <img src={image} alt="" width="96" height="96" />
+      </picture>
+    )}
+    <strong>{title}</strong>
+    <span class="copy">{description}{linkText && <> <span class="link">{linkText}</span></>}</span>
+  </a>
 </div>
+
+<style>
+  .placement {
+    /* Extend only the background to the page edges. */
+    margin-inline: calc(50% - 50cqw);
+    background: var(--card);
+    padding-block: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  a {
+    display: grid;
+    grid-template-areas: "label" "title" "copy";
+    gap: 0.55rem;
+    width: min(var(--article-width), 100% - 2 * var(--gutter));
+    margin-inline: auto;
+    align-items: start;
+    color: var(--paper);
+  }
+
+  .illustrated {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: ". label" "art title" "art copy";
+    column-gap: 1.5rem;
+  }
+
+  .art { grid-area: art; width: 6rem; }
+  img { aspect-ratio: 1; object-fit: contain; border-radius: 0.7rem; }
+
+  .label {
+    grid-area: label;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    grid-area: title;
+    font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  a:hover strong, a:focus-visible strong { color: var(--accent); }
+
+  .copy {
+    grid-area: copy;
+    color: var(--body);
+    font-size: 1.04rem;
+    line-height: 1.55;
+  }
+
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 36rem) {
+    .illustrated {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "label" "art" "title" "copy";
+    }
+
+    .art { width: 3.5rem; justify-self: start; }
+    .copy { margin-top: 0.2rem; }
+  }
+</style>

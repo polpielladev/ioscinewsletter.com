@@ -1,29 +1,55 @@
 ---
-const { prevURL, nextURL, number } = Astro.props;
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  previous?: CollectionEntry<"newsletter">["data"];
+  next?: CollectionEntry<"newsletter">["data"];
+}
+
+const { previous, next } = Astro.props;
 ---
 
-<div class="prose flex gap-3 pt-8">
-  {
-    prevURL && (
-      <a
-        href={prevURL}
-        class="m-0 flex flex-1 grow flex-col rounded-lg dark:border-gray-400 border-opacity-0 p-4 text-left text-sm no-underline transition-colors hover:border-opacity-100 border-2 border-violet-500 bg-gray-200 dark:bg-gray-800/70"
-      >
-        <p class="m-0 mb-1 dark:text-zinc-400">← Previous issue</p>
-        <p class="m-0 font-semibold dark:text-zinc-300">Issue #{number - 1}</p>
-      </a>
-    )
+<nav aria-label="Other issues">
+  {previous && (
+    <a href={`/issues/${previous.number}`} rel="prev">
+      <span>← Previous issue</span>
+      <strong>#{previous.number}{previous.title && ` · ${previous.title}`}</strong>
+    </a>
+  )}
+  {next && (
+    <a href={`/issues/${next.number}`} rel="next">
+      <span>Next issue →</span>
+      <strong>#{next.number}{next.title && ` · ${next.title}`}</strong>
+    </a>
+  )}
+</nav>
+
+<style>
+  nav { display: flex; gap: 1rem; }
+
+  a {
+    flex: 1;
+    padding: 1.35rem;
+    border-radius: 1.1rem;
+    background: var(--card);
+    color: var(--accent);
+    font-size: 0.95rem;
   }
 
-  {
-    nextURL && (
-      <a
-        href={nextURL}
-        class="m-0 flex flex-1 grow flex-col rounded-lg dark:border-gray-400 border-opacity-0 p-4 text-left text-sm no-underline transition-colors hover:border-opacity-100 border-2 border-violet-500 bg-gray-200 dark:bg-gray-800/70"
-      >
-        <p class="m-0 mb-1 dark:text-zinc-400">Next issue →</p>
-        <p class="m-0 font-semibold dark:text-zinc-300">Issue #{number + 1}</p>
-      </a>
-    )
+  a[rel="next"] { text-align: right; }
+
+  strong {
+    display: block;
+    margin-top: 0.45rem;
+    color: var(--paper);
+    line-height: 1.3;
+    font-size: 1.15rem;
+    font-weight: 650;
   }
-</div>
+
+  a:hover, a:focus-visible { background: var(--hover); }
+
+  @media (max-width: 35rem) {
+    nav { flex-direction: column; }
+  }
+</style>

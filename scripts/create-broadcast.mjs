@@ -16,6 +16,7 @@ import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import { execSync } from "child_process";
 import MarkdownIt from "markdown-it";
+import { name as newsletterName } from "../src/brand.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -319,7 +320,7 @@ const articleTitles = articleParts
   .filter(Boolean);
 
 if (generateKit) {
-  const subject = `iOS CI Newsletter - Issue #${issueNumber}`;
+  const subject = `${newsletterName} - Issue #${issueNumber}`;
 
   const previewText =
     articleTitles.length > 0

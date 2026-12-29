@@ -1,24 +1,24 @@
 ---
-import { getEntryBySlug, getCollection } from "astro:content";
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-const { issue } = Astro.params;
-const entry = await getEntryBySlug("newsletter", issue!);
-const { Content } = await entry!.render();
+import { name } from "../../newsletter";
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection("newsletter");
-
-  return allPosts.map(({ data }) => {
-    return {
-      params: { issue: data.number },
-    };
-  });
+  const issues = await getCollection("newsletter");
+  return issues.map((entry) => ({
+    params: { issue: String(entry.data.number) },
+    props: { entry },
+  }));
 }
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const { title, number } = entry.data;
 ---
 
 <BaseLayout
-  title={`iOS CI Newsletter - Issue #${issue}`}
-  description={`Issue ${issue} of the iOS CI Newsletter, a fortnightly publication containing the latest iOS CI/CD news from the community.`}
+  title={title ? `${title} · Issue #${number}` : `Issue #${number}`}
+  description={`Read issue #${number} of ${name}, a newsletter about mobile app tools, AI agents, and automation.`}
 >
   <Content />
 </BaseLayout>

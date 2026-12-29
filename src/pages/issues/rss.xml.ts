@@ -1,22 +1,18 @@
 import rss from "@astrojs/rss";
 import MarkdownIt from "markdown-it";
-import { getCollection } from "astro:content";
+import { description, getIssues, name } from "../../newsletter";
 
 const parser = new MarkdownIt();
 
 export const GET = async () => {
-  const allNewsletterIssues = await getCollection("newsletter");
-  const sortedIssues = allNewsletterIssues.sort(
-    (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
-  );
+  const sortedIssues = await getIssues();
 
   return rss({
-    title: "iOS CI Newsletter",
-    description:
-      "A fortnightly newsletter gathering all updates and news about Continuous Integration and Continuous Delivery from the iOS community.",
+    title: name,
+    description,
     site: "https://ioscinewsletter.com",
     items: sortedIssues.map((issue) => ({
-      title: `iOS CI Newsletter - Issue #${issue.data.number}`,
+      title: `${name} - Issue #${issue.data.number}`,
       link: `/issues/${issue.data.number}`,
       content: removeJSX(parser.render(issue.body)),
       pubDate: issue.data.date,

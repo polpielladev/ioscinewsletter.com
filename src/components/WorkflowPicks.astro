@@ -1,0 +1,139 @@
+---
+import WorkflowIcon from "./WorkflowIcon.astro";
+import { picks } from "../workflows";
+---
+
+<section aria-label="Highlights from past issues">
+  {[0, 1].map((column) => (
+    <div class="stack">
+      {picks.filter((_, index) => index % 2 === column).map((pick) => (
+        <a class="pick" href={`/issues/${pick.issue}#${pick.anchor}`}>
+          <div class="top">
+            <span class="icon"><WorkflowIcon icon={pick.icon} /></span>
+            <svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M6 18 18 6M6 6h12v12"></path>
+            </svg>
+          </div>
+          <h2>{pick.title}</h2>
+          <p>{pick.summary}</p>
+          <span class={`issue ${pick.icon}`}>Issue #{pick.issue}</span>
+        </a>
+      ))}
+    </div>
+  ))}
+  <a class="archive" href="/issues">Browse all issues <span aria-hidden="true">→</span></a>
+</section>
+
+<style>
+  section {
+    --gap: clamp(1rem, 1.5vw, 1.65rem);
+    --padding: clamp(1.35rem, 2.1vw, 2rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--gap);
+    padding: var(--padding);
+    padding-left: 0;
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--gap);
+  }
+
+  .stack:nth-child(2) {
+    margin-top: 4.5rem;
+  }
+
+  .pick {
+    display: block;
+    border-radius: 1.1rem;
+    background: var(--card);
+    padding: var(--padding);
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+  }
+
+  svg {
+    color: var(--muted);
+    transition: transform 160ms;
+  }
+
+  .pick:is(:hover, :focus-visible) {
+    background: var(--hover);
+  }
+
+  .pick:is(:hover, :focus-visible) svg {
+    color: var(--paper);
+    transform: translate(2px, -2px);
+  }
+
+  .icon {
+    --icon-size: clamp(4.25rem, 5.45vw, 5.5rem);
+    margin: -0.2rem 0 1rem -0.25rem;
+    transition: transform 200ms ease-out;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pick:is(:hover, :focus-visible) .icon {
+      transform: rotate(-6deg) scale(1.07);
+    }
+  }
+
+  .robot      { color: var(--accent); }
+  .camera     { color: var(--accent); }
+  .stopwatch  { color: var(--mint); }
+  .megaphone  { color: var(--coral); }
+  .terminal   { color: var(--blue); }
+  .rocket     { color: var(--coral); }
+  .bug        { color: var(--accent); }
+  .globe      { color: var(--mint); }
+
+  h2 {
+    font-size: clamp(1.35rem, 1.7vw, 1.65rem);
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    color: var(--body);
+    font-size: clamp(1rem, 1.17vw, 1.12rem);
+    line-height: 1.5;
+    margin-block: 0.75rem 1.25rem;
+    text-wrap: pretty;
+  }
+
+  .issue {
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .archive {
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: 1rem;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .archive:hover { text-decoration: underline; }
+
+  @media (max-width: 57.99rem) {
+    section { padding-left: var(--padding); }
+  }
+
+  @media (max-width: 37rem) {
+    section { grid-template-columns: 1fr; }
+    .stack { display: contents; }
+    .pick { padding: 1.65rem; }
+  }
+</style>
