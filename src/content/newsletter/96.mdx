@@ -8,7 +8,7 @@ layout: /src/layouts/IssueLayout.astro
 import Title from "../../components/issue/Title.astro";
 import NewsletterSponsorSlot from "../../components/issue/NewsletterSponsorSlot.astro";
 
-<Title title={`Issue ${frontmatter.number}`} date={frontmatter.date} />
+<Title title={frontmatter.title} date={frontmatter.date} />
 
 <NewsletterSponsorSlot
   title="Is your release train slowing your mobile team?"

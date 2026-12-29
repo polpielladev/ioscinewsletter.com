@@ -1,27 +1,46 @@
 ---
-import { getCollection } from "astro:content";
-import "./issue.css";
+import { getIssues, name } from "../newsletter";
 import IssuePaginator from "../components/issue/IssuePaginator.astro";
+import Subscribe from "../components/Subscribe.astro";
+import "./issue.css";
 
-const posts = await getCollection("newsletter");
-const sortedPosts = posts.sort(
-  (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf(),
-);
-
-const { number } = Astro.props.content;
-
-const prevURL = number - 1 <= 0 ? undefined : `/issues/${number - 1}`;
-const nextURL =
-  number >= sortedPosts.length ? undefined : `/issues/${number + 1}`;
+const issues = await getIssues();
+const index = issues.findIndex(({ data }) => data.number === Astro.props.content.number);
 ---
 
-<div class="flex gap-1 justify-center">
-  <div class="my-0 flex flex-col gap-5">
-    <section
-      class="prose dark:prose-invert mx-auto h-full hover:prose-h2:underline prose-h2:font-title"
-    >
-      <slot />
-      <IssuePaginator prevURL={prevURL} nextURL={nextURL} number={number} />
-    </section>
-  </div>
+<article class="issue prose">
+  <slot />
+</article>
+<div class="after-issue">
+  <IssuePaginator previous={issues[index + 1]?.data} next={issues[index - 1]?.data} />
+  <section>
+    <h2>Get the next issue</h2>
+    <p>Join 2,200+ mobile developers reading {name}.</p>
+    <Subscribe />
+  </section>
 </div>
+
+<style>
+  .after-issue {
+    max-width: var(--article-width);
+    margin: 3rem auto 0;
+  }
+
+  section {
+    margin: 3rem auto 0;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: 0.5rem auto 1.5rem;
+    text-wrap: balance;
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  icon: "robot" | "camera" | "stopwatch" | "megaphone" | "terminal" | "rocket" | "bug" | "globe" | "phone";
+}
+---
+
+<span aria-hidden="true" class={Astro.props.icon}></span>
+
+<style>
+  span {
+    display: block;
+    width: var(--icon-size, 4.5rem);
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    background: url(/workflows.webp) no-repeat;
+    background-size: 300% 300%;
+  }
+
+  .robot      { background-position:   0    0; }
+  .camera     { background-position:  50%   0; }
+  .stopwatch  { background-position: 100%   0; }
+  .megaphone  { background-position:   0   50%; }
+  .terminal   { background-position:  50%  50%; }
+  .rocket     { background-position: 100%  50%; }
+  .bug        { background-position:   0  100%; }
+  .globe      { background-position:  50% 100%; }
+  .phone      { background-position: 100% 100%; }
+</style>

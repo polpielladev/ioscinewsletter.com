@@ -1,0 +1,38 @@
+---
+import { getIssues } from "../newsletter";
+
+const [latest] = await getIssues();
+const path = Astro.url.pathname.replace(/\/$/, "");
+const links = [
+  { href: `/issues/${latest!.data.number}`, label: "Latest issue" },
+  { href: "/issues", label: "Archive" },
+  { href: "/sponsor", label: "Sponsor" },
+];
+---
+
+<nav aria-label="Newsletter">
+  {links.map(({ href, label }) => (
+    <a href={href} aria-current={path === href ? "page" : undefined}>{label}</a>
+  ))}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem clamp(0.65rem, 2.25vw, 2rem);
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  a {
+    padding: 0.7rem 0;
+  }
+
+  a:hover, a:focus-visible, a[aria-current] {
+    color: var(--accent);
+  }
+</style>

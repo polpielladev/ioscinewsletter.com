@@ -1,20 +1,108 @@
 ---
-import Hero from "../components/Hero.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PreviousSponsors from "../components/PreviousSponsors.astro";
+import Navigation from "../components/Navigation.astro";
+import Readers from "../components/Readers.astro";
 import Subscribe from "../components/Subscribe.astro";
 import Toast from "../components/Toast.tsx";
-
-import { getCollection } from "astro:content";
-
-const posts = await getCollection("newsletter");
-const sortedPosts = posts.sort(
-  (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
-);
-const { Content } = await sortedPosts[0]!.render();
+import WorkflowPicks from "../components/WorkflowPicks.astro";
+import Wordmark from "../components/Wordmark.astro";
+import { description } from "../newsletter";
 ---
 
-<BaseLayout>
-  <Content />
-  <Toast client:only />
+<BaseLayout landing>
+  <div class="landing">
+    <section class="intro" aria-label="Newsletter signup">
+      <div class="pitch">
+        <h1><Wordmark /></h1>
+        <p>I’m <a href="https://www.polpiella.dev">Pol Piella</a>. {description}</p>
+        <Subscribe />
+        <Readers />
+      </div>
+      <Navigation />
+    </section>
+
+    <WorkflowPicks />
+  </div>
+  <Toast client:only="react" />
 </BaseLayout>
+
+<style>
+  .landing {
+    max-width: 104rem;
+    margin-inline: auto;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    text-align: center;
+    padding: 3rem 1.25rem 1.5rem;
+  }
+
+  .pitch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-self: center;
+    width: 100%;
+    max-width: 32.5rem;
+    margin-block: 2rem 3rem;
+  }
+
+  h1 {
+    width: 86%;
+    max-width: 23.5rem;
+  }
+
+  p {
+    max-width: 31rem;
+    margin: 1.4rem auto 2rem;
+    font-size: clamp(1.15rem, 1.52vw, 1.375rem);
+    line-height: 1.46;
+    text-wrap: balance;
+  }
+
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--muted);
+  }
+
+  p a:hover, p a:focus-visible {
+    color: var(--accent);
+  }
+
+  @media (min-width: 58rem) {
+    .landing {
+      display: grid;
+      grid-template-columns: 51% 49%;
+    }
+
+    .intro {
+      min-height: 100svh;
+      align-self: start;
+      padding-inline: min(5vw, 5rem);
+    }
+  }
+
+  @media (min-width: 58rem) and (min-height: 36rem) {
+    .intro {
+      position: sticky;
+      top: 0;
+    }
+  }
+
+  @media (min-width: 58rem) and (max-height: 45rem) {
+    .intro { padding-block: 1.5rem 0.75rem; }
+    .pitch { margin-block: 1rem; }
+    h1 { max-width: 45svh; }
+    p { margin-block: 1.25rem 1.5rem; }
+  }
+
+  @media (max-width: 57.99rem) {
+    .intro {
+      min-height: min(90svh, 49rem);
+    }
+  }
+</style>

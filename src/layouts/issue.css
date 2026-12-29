@@ -1,3 +1,67 @@
-h2 > a {
-  text-decoration: none !important;
+.issue.prose {
+  --tw-prose-body: var(--body);
+  --tw-prose-headings: var(--paper);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--paper);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--accent);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--body);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-code: var(--paper);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--line);
+  max-width: var(--article-width);
+  margin-inline: auto;
+  font-size: clamp(1.075rem, 1.45vw, 1.2rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
+
+.issue > .placement { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.issue > p { margin-block: 1em; text-wrap: pretty; }
+
+.issue > :is(h2, h3) {
+  font-size: clamp(1.45rem, 2.7vw, 1.8rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: pretty;
+  border-top: 1px solid var(--line);
+  padding-top: 1.35em;
+  margin-block: 1.45em 0.6em;
+}
+
+.issue > :is(h2, h3) a {
+  color: var(--paper);
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.issue > :is(h2, h3) a:hover { color: var(--accent); }
+
+.issue :is(p, li, blockquote, td) a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.issue :is(p, li, blockquote, td) a:hover { color: var(--accent-hover); }
+.issue :is(p, li) strong a { font-weight: inherit; }
+
+.issue code:not(pre code) {
+  font-size: 0.88em;
+  font-weight: 500;
+  border-radius: 0.3rem;
+  background: var(--card);
+  padding: 0.12em 0.32em;
+}
+
+.issue code::before, .issue code::after { content: none; }
+
+.issue table {
+  display: block;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.issue td, .issue th { min-width: 7.5rem; }

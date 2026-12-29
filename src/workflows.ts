@@ -1,0 +1,58 @@
+export const picks = [
+  {
+    issue: 100,
+    anchor: "-modularising-800000-lines-of-ios-code",
+    icon: "robot",
+    title: "Waking up to 50 pull requests",
+    summary: "How one developer taught a coding agent to split up 800,000 lines of iOS code and merge changes while he slept.",
+  },
+  {
+    issue: 96,
+    anchor: "-automate-app-store-screenshots-with-claude-code",
+    icon: "camera",
+    title: "App Store screenshots on autopilot",
+    summary: "Claude Code, real SwiftUI views, and a script that exports every screenshot at the right size.",
+  },
+  {
+    issue: 98,
+    anchor: "migrating-10000-tests-from-xctest-to-swift-testing",
+    icon: "stopwatch",
+    title: "Migrating 10,000 tests",
+    summary: "How Depop combined scripts and AI to move to Swift Testing, speed up CI, and catch flaky tests.",
+  },
+  {
+    issue: 97,
+    anchor: "-helm-24-is-here",
+    icon: "megaphone",
+    title: "A product page for every campaign",
+    summary: "We added custom product pages to the Helm CLI so you can run experiments and tailor your listing from the terminal.",
+  },
+  {
+    issue: 95,
+    anchor: "-work-with-xcode-projects-from-the-command-line",
+    icon: "terminal",
+    title: "Editing Xcode projects from the terminal",
+    summary: "Give your agent a way to change project settings without editing project files by hand.",
+  },
+  {
+    issue: 93,
+    anchor: "-the-ios-simulator-in-cursor-claude-code-and-codex",
+    icon: "rocket",
+    title: "Bringing the simulator to your coding agent",
+    summary: "I tried an early version of RocketSim’s integration with Cursor, Claude Code, and Codex.",
+  },
+  {
+    issue: 94,
+    anchor: "-catch-accessibility-issues-with-xctest",
+    icon: "bug",
+    title: "Catching accessibility bugs in CI",
+    summary: "Add an audit to a UI test to catch clipped labels, tiny tap targets, and poor contrast before release.",
+  },
+  {
+    issue: 100,
+    anchor: "-app-store-screenshots-in-18-languages",
+    icon: "globe",
+    title: "One template, 18 languages",
+    summary: "What happens when a translated headline won’t fit? This script shrinks the text and saves a preview if it still overflows.",
+  },
+] as const;

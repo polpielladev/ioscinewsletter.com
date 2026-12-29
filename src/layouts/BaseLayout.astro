@@ -1,15 +1,28 @@
 ---
+import "@fontsource-variable/outfit";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { name, description as introduction } from "../newsletter";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  heroTitle?: string;
+  heroDescription?: string;
+  landing?: boolean;
+}
+
 const {
-  title,
-  description,
-  image = "/og.jpg",
-  heroTitle = "Stay up to date with the latest iOS CI/CD news",
-  heroDescription = "Every two weeks, directly to your inbox and packed with everything you need to know and be aware of so that you're always prepared for the next app release!",
-  ctaType = "subscribe",
+  title = "Tools and automation for shipping mobile apps",
+  description = introduction,
+  image = "/newsletter-social.jpg",
+  heroTitle,
+  heroDescription,
+  landing = false,
 } = Astro.props;
 
+const pageTitle = landing ? `${name} — ${title}` : `${title} · ${name}`;
 const ogImage = new URL(image, Astro.site).toString();
 const ogUrl = new URL(Astro.url.pathname, Astro.site).toString();
 ---
@@ -18,45 +31,112 @@ const ogUrl = new URL(Astro.url.pathname, Astro.site).toString();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{title}</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/ci-newsletter.svg" type="image/svg+xml" />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={"RSS Feed for the iOS CI Newsletter"}
-      href="/issues/rss.xml"
-    />
-
+    <link rel="icon" href="/rocket.png" type="image/png" />
+    <link rel="alternate" type="application/rss+xml" title={name} href="/issues/rss.xml" />
     <meta property="og:url" content={ogUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@polpielladev" />
     <meta name="twitter:creator" content="@polpielladev" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
     <script
+      is:inline
       src="https://cdn.usefathom.com/script.js"
       data-site={import.meta.env.FATHOM_ENTITY_ID}
       defer></script>
   </head>
-  <body class="dark:bg-gray-900 bg-gray-50">
-    <main class="flex flex-col gap-12">
-      <Header
-        title={heroTitle}
-        description={heroDescription}
-        ctaType={ctaType}
-      />
-      <div class="max-w-4xl mx-auto px-4">
-        <slot />
-      </div>
+  <body>
+    {!landing && <Header title={heroTitle} description={heroDescription} />}
+    <main class:list={{ reading: !landing }}>
+      <slot />
     </main>
     <Footer />
   </body>
 </html>
+
+<style is:global>
+  :root {
+    --ink: #120f19;
+    --card: #25212f;
+    --hover: #332b43;
+    --paper: #faf6ff;
+    --accent: #bd92ff;
+    --accent-hover: #d4b7ff;
+    --tint: #2d2241;
+    --secondary: #413456;
+    --secondary-hover: #564470;
+    --input: #292435;
+    --border: #574b69;
+    --muted: #c1b9cf;
+    --body: #d2cbde;
+    --line: #ffffff20;
+    --mint: #70e1b6;
+    --coral: #ff8c76;
+    --blue: #89ccff;
+    --logos: brightness(0) invert(1);
+    --content-width: 70rem;
+    --article-width: 44rem;
+    --gutter: clamp(1.25rem, 4vw, 3.5rem);
+    color-scheme: dark;
+    font-family: "Outfit Variable", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      color-scheme: light;
+      --ink: #fdfbff;
+      --card: #f1ecf9;
+      --hover: #e9dff9;
+      --paper: #20182e;
+      --accent: #6d38bf;
+      --accent-hover: #5727a2;
+      --tint: #eee3ff;
+      --secondary: #dfd3f4;
+      --secondary-hover: #d3c2f1;
+      --input: #fff;
+      --border: #b8a9ca;
+      --muted: #655876;
+      --body: #463b55;
+      --line: #301e501f;
+      --mint: #09694f;
+      --coral: #ae3b27;
+      --blue: #185ca0;
+      --logos: brightness(0);
+    }
+  }
+
+  body { container-type: inline-size; }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    color: var(--ink);
+    background: var(--accent);
+  }
+
+  .reading {
+    max-width: 52rem;
+    width: calc(100% - 2 * var(--gutter));
+    margin-inline: auto;
+    padding-bottom: clamp(3rem, 6vw, 6rem);
+  }
+
+  .reading :is(h2, h3) {
+    scroll-margin-top: 2rem;
+  }
+</style>

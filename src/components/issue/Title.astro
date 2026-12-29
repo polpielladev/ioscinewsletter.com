@@ -1,19 +1,60 @@
 ---
-const { title, date, dateLabel } = Astro.props;
+import WorkflowIcon from "../WorkflowIcon.astro";
+import { picks } from "../../workflows";
 
+const { title, date, dateLabel } = Astro.props;
+const number = Number(Astro.params.issue);
+const icon = picks.find((pick) => pick.issue === number)?.icon ?? "phone";
+const hasSubject = title && title !== `Issue ${number}`;
 const formattedDate = dateLabel ?? new Date(date).toLocaleDateString("en-US", {
-  dateStyle: "full",
+  dateStyle: "long",
+  timeZone: "UTC",
 });
 ---
 
-<header class="mb-4 flex flex-col items-center justify-center gap-1">
-  <h2 class="m-0 text-center font-sans text-2xl font-semibold sm:text-3xl">
-    {title}
-  </h2>
-  <time
-    datetime={date}
-    class="mb-2 block text-center text-sm text-zinc-400 sm:text-base"
-  >
-    {formattedDate}
-  </time>
+<header class="not-prose">
+  <WorkflowIcon icon={icon} />
+  <h1>{hasSubject ? title : `Issue #${number}`}</h1>
+  <div>
+    {hasSubject && <span>Issue #{number}</span>}
+    <time datetime={date}>{formattedDate}</time>
+  </div>
 </header>
+
+<style>
+  header {
+    --icon-size: clamp(4.5rem, 7.5vw, 6.25rem);
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    text-align: center;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 4.7vw, 3.4rem);
+    font-weight: 750;
+    color: var(--paper);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  span {
+    font-size: 0.85rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+</style>

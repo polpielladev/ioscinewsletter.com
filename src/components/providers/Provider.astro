@@ -2,25 +2,39 @@
 const { name, url, logo, xcodeVersion, macOSVersion } = Astro.props;
 ---
 
-<a
-    href={url}
-    class="flex flex-col gap-5 align-center text-center no-underline group"
-    target="_blank"
-    rel="noopener noreferrer"
->
-    <img
-        class=`sm:w-16 w-12 m-0 aspect-square object-contain group-hover:scale-105 transition-transform ${name === 'GitHub Actions' || name === 'CircleCI' ? 'dark:invert' : ''}`
-        src={logo}
-        alt={name}
-    />
-    <div class="flex flex-col gap-2">
-        <div class="flex items-center text-center gap-1">
-            <img class="m-0 w-6 dark:invert" src="/providers/xcode-logo.webp" />
-            <p class="no-underline m-0 font-normal text-sm">{xcodeVersion}</p>
-        </div>
-        <div class="flex items-center text-center gap-1">
-            <img class="m-0 w-6 dark:invert" src="/providers/macos-logo.webp" />
-            <p class="no-underline m-0 font-normal text-sm">{macOSVersion}</p>
-        </div>
-    </div>
+<a href={url} target="_blank" rel="noopener noreferrer">
+  <img
+    class:list={["logo", { mono: name === "GitHub Actions" || name === "CircleCI" }]}
+    src={logo}
+    width="48"
+    height="48"
+    alt={name}
+  />
+  <span>
+    <img class="mono" width="20" height="20" src="/providers/xcode-logo.webp" alt="Xcode" />
+    {xcodeVersion}
+  </span>
+  <span>
+    <img class="mono" width="20" height="20" src="/providers/macos-logo.webp" alt="macOS" />
+    {macOSVersion}
+  </span>
 </a>
+
+<style>
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: clamp(0.8rem, 2vw, 1.2rem);
+    border-radius: 1rem;
+    background: var(--card);
+    color: var(--body);
+    gap: 0.5rem;
+  }
+
+  a:hover, a:focus-visible { background: var(--hover); }
+
+  .logo { margin-bottom: 0.5rem; aspect-ratio: 1; object-fit: contain; }
+  span { display: flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; line-height: 1.4; }
+  .mono { filter: var(--logos); }
+</style>
